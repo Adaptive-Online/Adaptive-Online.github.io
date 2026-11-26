@@ -1,0 +1,63 @@
+---
+// Four stacked layers of work, from human work at the top to the new intake at the bottom,
+// each with a line-drawn icon. Icons use currentColor so they follow light/dark mode.
+---
+
+<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-4">
+    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A person thinking">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="26" r="9"></circle><path d="M8 58 C8 42 40 42 40 58"></path>
+        <path d="M30 44 C32 40 30 36 27 35"></path><circle cx="39" cy="17" r="1.6"></circle>
+        <circle cx="44" cy="12" r="2.4"></circle><ellipse cx="53" cy="7" rx="7" ry="5"></ellipse>
+      </g>
+    </svg>
+    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-gray-900 text-white dark:bg-gray-950">
+      Human work: direction, judgement, taste, relationships
+    </div>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A person guiding a robot">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="15" cy="20" r="6"></circle><path d="M4 54 C4 38 26 38 26 54"></path><path d="M22 36 L34 28"></path>
+        <rect x="40" y="18" width="16" height="12" rx="3"></rect><path d="M48 18 L48 13"></path><circle cx="48" cy="11.5" r="1.5"></circle>
+        <circle cx="45.12" cy="24" r="1" fill="currentColor"></circle><circle cx="50.88" cy="24" r="1" fill="currentColor"></circle>
+        <rect x="38" y="34" width="20" height="16" rx="3"></rect><path d="M43 50 L43 57 M53 50 L53 57"></path>
+      </g>
+    </svg>
+    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-primary text-gray-900">
+      Skilled work, accelerated by AI
+    </div>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A robot working at a laptop">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="22" y="10" width="20" height="13" rx="3"></rect><path d="M32 10 L32 5"></path><circle cx="32" cy="3.5" r="1.5"></circle>
+        <circle cx="28.4" cy="16.5" r="1" fill="currentColor"></circle><circle cx="35.6" cy="16.5" r="1" fill="currentColor"></circle>
+        <rect x="19" y="27" width="26" height="15" rx="3"></rect><path d="M19 32 L12 44 M45 32 L52 44"></path>
+        <path d="M14 46 L50 46 L55 55 L9 55 Z"></path>
+      </g>
+    </svg>
+    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-primary/15 text-gray-900 dark:text-gray-100 border border-primary/40">
+      Routine work, increasingly absorbed by AI
+    </div>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A person and a robot with arms around each other">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 9 C30 6 26 7 27 10 L32 15 L37 10 C38 7 34 6 32 9 Z"></path>
+        <circle cx="18" cy="24" r="6"></circle><path d="M7 58 C7 42 29 42 29 58"></path>
+        <rect x="37" y="19" width="16" height="12" rx="3"></rect><path d="M45 19 L45 14"></path><circle cx="45" cy="12.5" r="1.5"></circle>
+        <circle cx="42.12" cy="25" r="1" fill="currentColor"></circle><circle cx="47.88" cy="25" r="1" fill="currentColor"></circle>
+        <rect x="35" y="35" width="20" height="23" rx="3"></rect>
+        <path d="M24 40 C32 34 38 34 42 38"></path><path d="M40 42 C32 36 24 36 14 40"></path>
+      </g>
+    </svg>
+    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-white/60 dark:bg-gray-900/40 text-gray-900 dark:text-gray-100 border-2 border-dashed border-primary-text">
+      New intake: productive sooner, with AI as tutor and pair
+    </div>
+  </div>
+</div>

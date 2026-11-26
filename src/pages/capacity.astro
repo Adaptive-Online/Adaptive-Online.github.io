@@ -1,0 +1,138 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AnimatedSection from "../components/AnimatedSection";
+import ConsultationButton from "../components/ConsultationButton.jsx";
+
+const shiftSteps = [
+  { step: "STEP 1", title: "AI absorbs routine work", text: "Drafting, summarising, first-pass analysis, boilerplate code and admin get faster or disappear.", cls: "bg-primary/15 border border-primary/40", head: "text-gray-900 dark:text-white", body: "text-gray-600 dark:text-gray-300", label: "text-primary-text" },
+  { step: "STEP 2", title: "Capacity is redeployed upward", text: "Freed hours go deliberately to judgement, clients, quality and new ideas, not back into meetings.", cls: "bg-gray-700 dark:bg-gray-800", head: "text-white", body: "text-gray-200", label: "text-primary" },
+  { step: "STEP 3", title: "Intakes enter higher", text: "Juniors learn with AI as tutor and pair, so they contribute sooner and grow faster.", cls: "bg-gray-900 dark:bg-gray-950", head: "text-white", body: "text-gray-200", label: "text-primary" },
+];
+
+const levels = [
+  { level: "Leaders", without: "Buy tools, hope for productivity", with: "Decide where freed capacity goes and measure it" },
+  { level: "Senior specialists", without: "Still doing the work juniors used to do", with: "More time on judgement, clients and mentoring" },
+  { level: "Mid-level teams", without: "Faster at tasks, same workload shape", with: "Own whole outcomes, with AI handling the routine" },
+  { level: "Interns & new intakes", without: "Fewer entry tasks, slower learning, fewer hires", with: "Productive from week one, learning on real work" },
+];
+
+const risks = [
+  { lead: "Capacity leaks.", text: "Time saved is quietly reabsorbed and the business case never shows up." },
+  { lead: "The pipeline breaks.", text: "Cut the bottom rung and in five years there’s no one ready for the middle." },
+  { lead: "Risk grows in the shadows.", text: "People adopt AI anyway, outside policy and security." },
+];
+
+const actions = [
+  { lead: "Measure.", text: "Map where capacity sits today and what AI can absorb." },
+  { lead: "Redeploy.", text: "Agree where freed hours go, and track that they get there." },
+  { lead: "Rebuild entry roles.", text: "Design AI-assisted roles for interns and intakes that teach as they deliver." },
+  { lead: "Protect.", text: "Resilience, security and governance so speed doesn’t become exposure." },
+];
+---
+
+<Layout title="The capacity shift | Adaptive Online">
+  <main>
+    <!-- Hero -->
+    <section class="py-20">
+      <AnimatedSection client:load className="max-w-6xl mx-auto px-4 flex flex-col gap-6">
+        <p class="text-xs font-semibold tracking-widest uppercase text-primary-text">The capacity shift</p>
+        <h1 class="font-heading text-3xl sm:text-5xl text-primary-text">AI backfills from the bottom. People move up.</h1>
+        <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl">
+          As people learn to do more with AI, they get things done faster. That
+          frees capacity for more human work per person. Managed well, it also
+          lets interns and new intakes do valuable work from day one.
+        </p>
+      </AnimatedSection>
+    </section>
+
+    <!-- How the shift works -->
+    <section class="py-20 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-heading mb-10 text-primary-text">How the shift works</h2>
+          <div class="grid gap-6 md:grid-cols-3">
+            {shiftSteps.map((s) => (
+              <div class={`rounded-lg p-8 shadow-lg flex flex-col gap-3 ${s.cls}`}>
+                <p class={`font-heading ${s.label}`}>{s.step}</p>
+                <h3 class={`font-heading text-xl ${s.head}`}>{s.title}</h3>
+                <p class={s.body}>{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What changes at each level -->
+    <section class="py-20 bg-gray-50/50 dark:bg-gray-800/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-heading mb-10 text-primary-text">What changes at each level</h2>
+          <div class="overflow-x-auto rounded-lg shadow-lg bg-white/30 dark:bg-gray-900/30 backdrop-blur-sm">
+            <table class="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr class="bg-gray-900 dark:bg-gray-950 text-white">
+                  <th scope="col" class="px-5 py-4 font-semibold">Level</th>
+                  <th scope="col" class="px-5 py-4 font-semibold">Without a plan</th>
+                  <th scope="col" class="px-5 py-4 font-semibold">With adaptive capacity</th>
+                </tr>
+              </thead>
+              <tbody>
+                {levels.map((l) => (
+                  <tr class="border-t border-gray-200 dark:border-gray-700">
+                    <th scope="row" class="px-5 py-4 font-semibold text-gray-900 dark:text-white">{l.level}</th>
+                    <td class="px-5 py-4 text-gray-600 dark:text-gray-400">{l.without}</td>
+                    <td class="px-5 py-4 text-gray-900 dark:text-gray-100">{l.with}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Risks and response -->
+    <section class="py-20 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto grid gap-12 md:grid-cols-2">
+          <div>
+            <h2 class="text-3xl font-heading mb-6 text-primary-text">If nobody manages it</h2>
+            <div class="flex flex-col gap-4">
+              {risks.map((r) => (
+                <p class="text-gray-600 dark:text-gray-300"><strong class="text-gray-900 dark:text-white">{r.lead}</strong> {r.text}</p>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h2 class="text-3xl font-heading mb-6 text-primary-text">What we do about it</h2>
+            <div class="flex flex-col gap-4">
+              {actions.map((a) => (
+                <p class="text-gray-600 dark:text-gray-300"><strong class="text-gray-900 dark:text-white">{a.lead}</strong> {a.text}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-primary text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-heading mb-6">How much capacity is AI giving you back?</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          Our Adaptive Capability Assessment answers that, team by team.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center items-center">
+          <a
+            href="/assessment/"
+            class="inline-block border-2 border-white text-white px-6 py-2 rounded-lg hover:bg-white/10 transition-colors"
+          >
+            About the assessment
+          </a>
+          <ConsultationButton client:load />
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

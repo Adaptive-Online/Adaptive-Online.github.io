@@ -1,0 +1,233 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AnimatedSection from "../components/AnimatedSection";
+import ConsultationButton from "../components/ConsultationButton.jsx";
+
+const BOOKING_URL = "https://calendar.app.google/cp5DNAedjUSDNfG77";
+
+const dimensions = [
+  { title: "Leadership & intent", text: "Is there a clear view of what AI is for, and are leaders modelling it?" },
+  { title: "Skills & fluency", text: "Can people use AI well in their actual work, beyond the enthusiasts?" },
+  { title: "Workflow & tooling", text: "Has the way work gets done changed, or just the tools on top of it?" },
+  { title: "Governance, security & risk", text: "Can you move fast without exposing data, clients or the business?" },
+  { title: "Learning culture", text: "Do teams experiment, share what works and drop what doesn’t?" },
+  { title: "Talent pipeline", text: "How do interns and new intakes learn when AI absorbs the routine work they used to learn on?" },
+];
+
+const deliverables = [
+  { title: "Adaptive capability profile", text: "A score per dimension, by team, with the evidence behind it. Good and bad." },
+  { title: "Capacity map", text: "Where time goes today, what AI can realistically absorb, and where the freed hours should go." },
+  { title: "Talent pipeline view", text: "How entry-level roles and intakes should change so juniors contribute sooner." },
+  { title: "90-day roadmap", text: "Prioritised actions to lift capability and bank capacity, with owners and measures.", highlight: true },
+];
+
+const steps = [
+  { title: "1. Discover", text: "Interviews with leaders and teams; a short adaptive capability survey." },
+  { title: "2. Observe", text: "We sit with real workflows to see where AI helps, where it’s ignored and where time is lost." },
+  { title: "3. Score", text: "Capability scored across six dimensions; capacity mapped team by team." },
+  { title: "4. Roadmap", text: "A playback to your leadership team and a 90-day plan you can act on." },
+];
+
+// Five-level scale, shading from light to brand green as maturity rises.
+const levels = [
+  { n: 1, name: "Ad hoc", text: "Isolated individual use. No shared intent.", cls: "bg-white/40 dark:bg-gray-800/40 text-gray-900 dark:text-gray-100" },
+  { n: 2, name: "Exploring", text: "Pilots and enthusiasts. Work itself largely unchanged.", cls: "bg-gray-100/70 dark:bg-gray-800/70 text-gray-900 dark:text-gray-100" },
+  { n: 3, name: "Practising", text: "Teams use AI in real work, within guardrails.", cls: "bg-primary/15 text-gray-900 dark:text-gray-100" },
+  { n: 4, name: "Embedded", text: "Workflows redesigned. Freed capacity tracked and redeployed.", cls: "bg-primary text-gray-900" },
+  { n: 5, name: "Compounding", text: "Learning loops keep lifting capability and capacity.", cls: "bg-gray-900 dark:bg-gray-950 text-white" },
+];
+
+const evidence = [
+  { title: "What people say", text: "Interviews and a short survey. Useful, but self-report runs high, so it carries the least weight." },
+  { title: "What people do", text: "Workflow observation: where AI is used, ignored or worked around, and where time goes." },
+  { title: "What the AI interactions show", text: "How people actually work with AI: iterating or just instructing, breadth of tasks, and which work is automated." },
+];
+
+const timeline = [
+  { title: "Baseline", text: "The assessment grades every team before any change, so progress is measured, not claimed." },
+  { title: "Pulse", text: "Light check-ins during the engagement on leading indicators: adoption by role, interaction mix, task breadth." },
+  { title: "Re-grade", text: "The same rubric at the end, alongside outcomes such as delivery time and hours redeployed." },
+];
+---
+
+<Layout title="Adaptive Capability Assessment | Adaptive Online">
+  <main>
+    <!-- Hero -->
+    <section class="py-20">
+      <AnimatedSection client:load className="max-w-6xl mx-auto px-4 flex flex-col gap-6">
+        <p class="text-xs font-semibold tracking-widest uppercase text-primary-text">Adaptive Capability Assessment</p>
+        <h1 class="font-heading text-3xl sm:text-5xl text-primary-text">How adaptive is your organisation, really?</h1>
+        <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl">
+          A structured assessment of how well your people, teams and leaders
+          are adapting to AI: what&rsquo;s working, what isn&rsquo;t, and where
+          the capacity is hiding.
+        </p>
+        <div class="flex flex-wrap gap-x-8 gap-y-2 text-gray-600 dark:text-gray-300">
+          <p><strong class="text-gray-900 dark:text-white">Duration:</strong> 2 days per team</p>
+          <p><strong class="text-gray-900 dark:text-white">Format:</strong> interviews, workflow observation, survey, AI interactions</p>
+          <p><strong class="text-gray-900 dark:text-white">Investment:</strong> day rate</p>
+        </div>
+      </AnimatedSection>
+    </section>
+
+    <!-- Six dimensions -->
+    <section class="py-20 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-heading mb-4 text-primary-text">Six dimensions of adaptive capability</h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mb-10">
+            Each scored on evidence, not opinion, and informed by
+            Anthropic&rsquo;s published AI Fluency framework and Economic Index
+            research. You&rsquo;ll see your strengths as clearly as your gaps.
+          </p>
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {dimensions.map((d, i) => (
+              <div class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6 shadow-lg flex flex-col gap-2">
+                <p class="font-heading text-lg text-primary-text">{String(i + 1).padStart(2, "0")}</p>
+                <h3 class="font-heading text-lg text-gray-900 dark:text-white">{d.title}</h3>
+                <p class="text-gray-600 dark:text-gray-300">{d.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section class="py-20 bg-gray-50/50 dark:bg-gray-800/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-heading mb-10 text-primary-text">What you get</h2>
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {deliverables.map((d) => (
+              <div class={`rounded-lg p-6 shadow-lg flex flex-col gap-3 ${d.highlight ? "bg-gray-900 dark:bg-gray-950" : "bg-white/30 dark:bg-gray-900/30 backdrop-blur-sm"}`}>
+                <h3 class={`font-heading text-lg ${d.highlight ? "text-primary" : "text-gray-900 dark:text-white"}`}>{d.title}</h3>
+                <p class={d.highlight ? "text-gray-200" : "text-gray-600 dark:text-gray-300"}>{d.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-20 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-heading mb-10 text-primary-text">How it works</h2>
+          <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <div class={`flex flex-col gap-2 border-t-4 pt-4 ${i === steps.length - 1 ? "border-primary" : "border-gray-800 dark:border-gray-300"}`}>
+                <h3 class="font-heading text-lg text-gray-900 dark:text-white">{s.title}</h3>
+                <p class="text-gray-600 dark:text-gray-300">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we grade -->
+    <section class="py-20 bg-gray-50/50 dark:bg-gray-800/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto flex flex-col gap-12">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-heading mb-4 text-primary-text">How we grade</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
+              Every dimension is graded on the same five-level scale, team by
+              team, so you can compare teams and track movement over time.
+            </p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {levels.map((l) => (
+              <div class={`rounded-lg p-5 shadow-lg flex flex-col gap-1 ${l.cls}`}>
+                <p class="font-heading text-3xl">{l.n}</p>
+                <h3 class="font-heading text-lg !text-current">{l.name}</h3>
+                <p class="text-sm opacity-90">{l.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <h3 class="font-heading text-xl mb-6 text-gray-900 dark:text-white">Three kinds of evidence</h3>
+            <div class="grid gap-8 md:grid-cols-3">
+              {evidence.map((e) => (
+                <div class="flex flex-col gap-2 border-t-4 border-primary-text pt-4">
+                  <h4 class="font-heading text-lg text-gray-900 dark:text-white">{e.title}</h4>
+                  <p class="text-gray-600 dark:text-gray-300">{e.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-heading text-xl mb-6 text-gray-900 dark:text-white">Before, during and after</h3>
+            <div class="grid gap-8 md:grid-cols-3">
+              {timeline.map((t) => (
+                <div class="flex flex-col gap-2 border-t-4 border-primary-text pt-4">
+                  <h4 class="font-heading text-lg text-gray-900 dark:text-white">{t.title}</h4>
+                  <p class="text-gray-600 dark:text-gray-300">{t.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="bg-gray-900 dark:bg-gray-950 rounded-lg p-6 sm:p-8 flex flex-wrap gap-4 items-center justify-between">
+            <p class="text-lg text-white max-w-3xl">
+              The full scoring rubric, with level descriptors and evidence
+              criteria for each dimension, is shared with clients when they
+              sign up.
+            </p>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block bg-primary text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors"
+            >
+              Book a 45 minute call
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for / Why us -->
+    <section class="py-20 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto grid gap-12 md:grid-cols-2">
+          <div>
+            <h2 class="text-3xl font-heading mb-4 text-primary-text">Who it&rsquo;s for</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300">
+              CEOs and COOs who need to know whether AI spend is turning into
+              results. CTOs and CIOs who need adoption that&rsquo;s fast and
+              safe. People leaders rethinking roles, graduate schemes and
+              intakes.
+            </p>
+          </div>
+          <div>
+            <h2 class="text-3xl font-heading mb-4 text-primary-text">Why us</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300">
+              20+ years in technology, 10+ global businesses supported at
+              C-suite level, and Claude training delivered to 4,000+ people.
+              We&rsquo;ve done the work we assess, including delivery three
+              months ahead of schedule for a tier 1 investment bank.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-primary text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-heading mb-6">Start with a conversation.</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          In 45 minutes we&rsquo;ll scope the assessment to your organisation
+          and tell you honestly whether it&rsquo;s worth doing.
+        </p>
+        <ConsultationButton client:load />
+      </div>
+    </section>
+  </main>
+</Layout>

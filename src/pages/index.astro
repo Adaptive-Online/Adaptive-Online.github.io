@@ -5,6 +5,8 @@ import CapabilityCarousel from "../components/CapabilityCarousel";
 import AiSdlcLoop from "../components/AiSdlcLoop.astro";
 import LogoMarquee from "../components/LogoMarquee.astro";
 import ConsultationButton from "../components/ConsultationButton.jsx";
+import CapabilityCapacityLoop from "../components/CapabilityCapacityLoop.astro";
+import CapacityLayers from "../components/CapacityLayers.astro";
 ---
 
 <Layout title="Adaptive Online - Applied AI, Leadership & Technology Consulting">
@@ -26,84 +28,65 @@ import ConsultationButton from "../components/ConsultationButton.jsx";
       ></div>
       <div class="relative w-full max-w-6xl mx-auto px-4">
         <AnimatedSection client:load className="text-center md:text-left">
+          <p class="text-xs font-semibold tracking-widest uppercase text-primary-text mb-4">
+            Adaptive capability &amp; capacity for the AI era
+          </p>
           <h1 class="font-heading text-3xl sm:text-5xl mb-6 text-primary rounded-2xl px-4 sm:px-6 py-4 bg-gray-800/60 backdrop-blur-sm dark:bg-transparent dark:backdrop-blur-none dark:p-0">
-            Adapt your people faster with applied AI, leadership and technology expertise.
+            Build the capacity to adapt.
           </h1>
           <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
-            While technology tools are getting easier, technology choices are
-            getting harder — especially with AI. The pace of change is
-            accelerating. Adaptive helps you adapt your people, processes and
-            technology, with a specialism in Applied AI in regulated markets.
+            AI is moving faster than most organisations can absorb it. We
+            assess how well your people and teams adapt, strengthen that
+            capability, and turn the time AI frees into more human work per
+            person.
           </p>
-          <a
-            href="https://calendar.app.google/cp5DNAedjUSDNfG77"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block bg-primary text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors"
-          >
-            Book a 45 minute call
-          </a>
+          <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+            <a
+              href="/assessment/"
+              class="inline-block bg-primary text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors"
+            >
+              Assess your adaptive capability
+            </a>
+            <a
+              href="https://calendar.app.google/cp5DNAedjUSDNfG77"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block border-2 border-primary-text text-primary-text px-8 py-2.5 rounded-lg hover:bg-primary/10 transition-colors"
+            >
+              Book a 45 minute call
+            </a>
+          </div>
         </AnimatedSection>
       </div>
     </section>
 
-    <!-- How Adaptive Helps Section -->
+    <!-- The problem -->
     <section class="py-16 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
       <div class="container mx-auto px-4">
-        <h2 class="text-2xl sm:text-3xl font-heading text-center mb-12 text-primary-text">
-          It has never been easier for organisations to build adaptive
-          capability. The hardest part is human.
+        <h2 class="text-2xl sm:text-3xl font-heading text-center mb-12 text-primary-text max-w-4xl mx-auto">
+          Most companies aren&rsquo;t short of AI. They&rsquo;re struggling to
+          adapt their business to it.
         </h2>
-        <div class="grid gap-6 md:grid-cols-2 max-w-6xl mx-auto">
-          <div
-            class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6"
-          >
-            <h4 class="font-heading text-lg mb-3 text-primary-text">
-              <span class="underline">The WHAT & WHY</span>: AI and Technology
-              Strategy Formulation and Review
-            </h4>
+        <div class="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
+          <div class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6">
+            <h3 class="font-heading text-lg mb-3 text-primary-text">Tools bought, habits unchanged</h3>
             <p class="text-gray-600 dark:text-gray-300">
-              If you have a strategic aim, let's validate it. If you don't,
-              let's build one — including identifying where AI brings the
-              highest value and how to adopt it responsibly.
+              Licences roll out, but the way work gets done stays the same.
+              Adoption stalls at the enthusiasts.
             </p>
           </div>
-          <div
-            class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6"
-          >
-            <h4 class="font-heading text-lg mb-3 text-primary-text">
-              <span class="underline">The HOW</span>: Operational Efficiency,
-              Resilience and CyberSecurity
-            </h4>
+          <div class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6">
+            <h3 class="font-heading text-lg mb-3 text-primary-text">Time saved, then lost</h3>
             <p class="text-gray-600 dark:text-gray-300">
-              Are the team doing the right things consistently? It's not always
-              easy to tell, day-to-day. A fresh perspective can reveal useful
-              optimisations as well as mitigate risks that routine had missed.
+              The hours AI frees leak back into meetings and rework unless
+              someone decides where they go.
             </p>
           </div>
-          <div
-            class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6"
-          >
-            <h4 class="font-heading text-lg mb-3 text-primary-text">
-              <span class="underline">The WHO</span>: High Performance Team
-              Building
-            </h4>
+          <div class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6">
+            <h3 class="font-heading text-lg mb-3 text-primary-text">The bottom rung is moving</h3>
             <p class="text-gray-600 dark:text-gray-300">
-              An engineering team is like an orchestra: the musicians may all
-              have prodigious skills, but without a good conductor, they're not
-              at full potential. Adaptive can assess the team, align the team and
-              augment the team, where needed.
-            </p>
-          </div>
-          <div
-            class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6"
-          >
-            <h4 class="font-heading text-lg mb-3 text-primary-text">
-              Unbiased, Objective, <span class="underline">ADAPTIVE</span>
-            </h4>
-            <p class="text-gray-600 dark:text-gray-300">
-              It's about what you need and the value Adaptive can bring. If we
-              can't help directly, we probably know someone who can.
+              Routine entry-level work is the first to be absorbed. Without a
+              plan, interns and new intakes have nowhere to learn.
             </p>
           </div>
         </div>
@@ -112,6 +95,69 @@ import ConsultationButton from "../components/ConsultationButton.jsx";
 
     <!-- Logo Marquee -->
     <LogoMarquee />
+
+    <!-- Capability and capacity -->
+    <CapabilityCapacityLoop />
+
+    <!-- Approach -->
+    <section id="approach" class="py-20 scroll-mt-24 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-4xl font-heading mb-12 text-primary-text">Assess. Adapt. Embed.</h2>
+          <div class="grid gap-10 md:grid-cols-3">
+            <div class="flex flex-col gap-3">
+              <p class="text-xs font-semibold tracking-widest text-primary-text">01 · ASSESS</p>
+              <h3 class="font-heading text-xl text-gray-900 dark:text-white">Know how adaptive you are</h3>
+              <p class="text-gray-600 dark:text-gray-300">
+                An honest read of your adaptive capability: where AI adds the
+                most value, where teams are stuck, and how your AI and
+                technology strategy holds up.
+              </p>
+              <a href="/assessment/" class="font-semibold text-primary-text hover:underline">The assessment &rarr;</a>
+            </div>
+            <div class="flex flex-col gap-3">
+              <p class="text-xs font-semibold tracking-widest text-primary-text">02 · ADAPT</p>
+              <h3 class="font-heading text-xl text-gray-900 dark:text-white">Grow capability in people</h3>
+              <p class="text-gray-600 dark:text-gray-300">
+                High-performance teams built for AI: assess, align and augment.
+                Hands-on Claude training and AI-native delivery practices that
+                stick.
+              </p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <p class="text-xs font-semibold tracking-widest text-primary-text">03 · EMBED</p>
+              <h3 class="font-heading text-xl text-gray-900 dark:text-white">Bank the capacity, safely</h3>
+              <p class="text-gray-600 dark:text-gray-300">
+                Operational efficiency, resilience and cybersecurity, so the
+                time AI frees is redeployed to human work rather than lost or
+                put at risk.
+              </p>
+              <a href="/capacity/" class="font-semibold text-primary-text hover:underline">How the capacity shift works &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The capacity shift -->
+    <section class="py-20 bg-gray-50/50 dark:bg-gray-800/50 backdrop-blur-sm">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto grid gap-12 md:grid-cols-2 items-center">
+          <div class="flex flex-col gap-5">
+            <p class="text-xs font-semibold tracking-widest uppercase text-primary-text">The capacity shift</p>
+            <h2 class="text-3xl font-heading text-primary-text">AI backfills from the bottom. People move up.</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-300">
+              As people learn to do more with AI, routine work gets done
+              faster. That frees capacity for more human work per person, and
+              lets interns and new intakes contribute from week one instead of
+              waiting years for the basics.
+            </p>
+            <a href="/capacity/" class="font-semibold text-primary-text hover:underline">See the model &rarr;</a>
+          </div>
+          <CapacityLayers />
+        </div>
+      </div>
+    </section>
 
     <!-- About Section -->
     <section class="py-20 bg-gray-50/50 dark:bg-gray-800/50 backdrop-blur-sm">
@@ -190,10 +236,18 @@ import ConsultationButton from "../components/ConsultationButton.jsx";
       <div class="container mx-auto px-4 text-center">
         <h2 class="text-3xl font-heading mb-6">Ready to Adapt?</h2>
         <p class="text-xl mb-8 max-w-2xl mx-auto">
-          Let's discuss how Adaptive can help your organization navigate technology
-          challenges and build a more resilient future.
+          Find out how adaptive your organisation really is, and how much
+          capacity AI could give back to your people.
         </p>
-        <ConsultationButton client:load />
+        <div class="flex flex-wrap gap-4 justify-center items-center">
+          <ConsultationButton client:load />
+          <a
+            href="/assessment/"
+            class="inline-block border-2 border-white text-white px-6 py-2 rounded-lg hover:bg-white/10 transition-colors"
+          >
+            About the assessment
+          </a>
+        </div>
       </div>
     </section>
   </main>
