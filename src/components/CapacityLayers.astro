@@ -1,63 +1,239 @@
 ---
-// Four stacked layers of work, from human work at the top to the new intake at the bottom,
-// each with a line-drawn icon. Icons use currentColor so they follow light/dark mode.
+// The capacity shift as one animated scene in four lanes:
+//   human work    – people think and send direction down the stack
+//   skilled work  – a person with an AI helper; work items accelerate along the track
+//   routine work  – routine tasks slide into an AI unit and are absorbed
+//   new intake    – a new starter, paired with an AI tutor, climbs quickly to productive work
+// Figures are line drawings in currentColor so they follow light/dark mode.
+// Motion is pure CSS; it pauses off-screen and is replaced by a static frame for reduced motion.
 ---
 
-<div class="flex flex-col gap-3">
-  <div class="flex items-center gap-4">
-    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A person thinking">
+<div
+  class="cs-scene flex flex-col gap-3"
+  role="img"
+  aria-label="Animated illustration of the capacity shift: people at the top think and give direction; AI helps skilled work move faster; routine tasks are absorbed by AI; a new starter, paired with an AI tutor, climbs quickly to productive work."
+>
+  <!-- Human work -->
+  <div class="rounded-lg px-4 pt-3 pb-1 bg-gray-900 text-white dark:bg-gray-950" aria-hidden="true">
+    <p class="text-sm"><strong>Human work</strong> <span class="text-gray-300">direction, judgement, taste, relationships</span></p>
+    <svg viewBox="0 0 480 80" class="block w-full h-auto overflow-visible">
       <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="24" cy="26" r="9"></circle><path d="M8 58 C8 42 40 42 40 58"></path>
-        <path d="M30 44 C32 40 30 36 27 35"></path><circle cx="39" cy="17" r="1.6"></circle>
-        <circle cx="44" cy="12" r="2.4"></circle><ellipse cx="53" cy="7" rx="7" ry="5"></ellipse>
+        <!-- thinker -->
+        <circle cx="44" cy="44" r="7"></circle>
+        <path d="M30 76 C30 58 58 58 58 76"></path>
+        <circle cx="57" cy="32" r="1.6"></circle>
+        <circle cx="63" cy="25" r="2.4"></circle>
+        <g class="cs-think">
+          <circle cx="78" cy="14" r="11"></circle>
+          <path class="text-primary" stroke="currentColor" d="M78 8 L78 20 M72 14 L84 14 M73.8 9.8 L82.2 18.2 M82.2 9.8 L73.8 18.2"></path>
+        </g>
+        <!-- director -->
+        <circle cx="140" cy="44" r="7"></circle>
+        <path d="M126 76 C126 58 154 58 154 76"></path>
+        <path d="M150 62 L166 50 L174 47"></path>
+        <g class="cs-think cs-think-2">
+          <circle cx="128" cy="28" r="1.6"></circle>
+          <path class="text-primary" stroke="currentColor" d="M118 18 L120 21 M128 14 L128 18 M138 18 L136 21"></path>
+        </g>
+        <!-- direction flowing down to the lanes below -->
+        <path class="text-primary" stroke="currentColor" stroke-opacity="0.35" d="M182 46 C 270 16, 380 16, 446 52 L 446 76"></path>
+        <path class="cs-direct text-primary" stroke="currentColor" stroke-dasharray="6 14" d="M182 46 C 270 16, 380 16, 446 52 L 446 76"></path>
+        <path class="text-primary" stroke="currentColor" d="M439 69 L446 77 L453 69"></path>
       </g>
     </svg>
-    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-gray-900 text-white dark:bg-gray-950">
-      Human work: direction, judgement, taste, relationships
-    </div>
   </div>
 
-  <div class="flex items-center gap-4">
-    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A person guiding a robot">
+  <!-- Skilled work, accelerated -->
+  <div class="rounded-lg px-4 pt-3 pb-1 bg-primary text-gray-900" aria-hidden="true">
+    <p class="text-sm"><strong>Skilled work</strong> accelerated by AI</p>
+    <svg viewBox="0 0 480 72" class="block w-full h-auto overflow-visible">
       <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="15" cy="20" r="6"></circle><path d="M4 54 C4 38 26 38 26 54"></path><path d="M22 36 L34 28"></path>
-        <rect x="40" y="18" width="16" height="12" rx="3"></rect><path d="M48 18 L48 13"></path><circle cx="48" cy="11.5" r="1.5"></circle>
-        <circle cx="45.12" cy="24" r="1" fill="currentColor"></circle><circle cx="50.88" cy="24" r="1" fill="currentColor"></circle>
-        <rect x="38" y="34" width="20" height="16" rx="3"></rect><path d="M43 50 L43 57 M53 50 L53 57"></path>
+        <circle cx="34" cy="36" r="7"></circle>
+        <path d="M20 66 C20 48 48 48 48 66"></path>
+        <!-- AI helper -->
+        <path d="M74 24 L74 19"></path><circle cx="74" cy="17.5" r="1.5"></circle>
+        <rect x="66" y="24" width="16" height="12" rx="3"></rect>
+        <circle cx="71" cy="30" r="1" fill="currentColor"></circle><circle cx="77" cy="30" r="1" fill="currentColor"></circle>
+        <rect x="64" y="40" width="20" height="16" rx="3"></rect>
+        <path d="M69 56 L69 66 M79 56 L79 66"></path>
+        <path class="cs-spark" d="M54 22 L54 30 M50 26 L58 26"></path>
+        <!-- track -->
+        <path stroke-opacity="0.35" d="M100 60 L420 60"></path>
+        <!-- work items, accelerating -->
+        <g class="cs-sk-item">
+          <path class="cs-speed" d="M84 40 L98 40 M88 46 L98 46 M84 52 L98 52"></path>
+          <rect x="104" y="36" width="24" height="18" rx="3"></rect>
+          <path d="M109 42 L123 42 M109 47 L119 47"></path>
+        </g>
+        <g class="cs-sk-item cs-sk-item-2">
+          <path class="cs-speed" d="M84 40 L98 40 M88 46 L98 46 M84 52 L98 52"></path>
+          <rect x="104" y="36" width="24" height="18" rx="3"></rect>
+          <path d="M109 42 L123 42 M109 47 L119 47"></path>
+        </g>
+        <!-- delivered -->
+        <g class="cs-done">
+          <circle cx="446" cy="45" r="11"></circle>
+          <path d="M440 45 L444.5 49.5 L452 41"></path>
+        </g>
       </g>
     </svg>
-    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-primary text-gray-900">
-      Skilled work, accelerated by AI
-    </div>
   </div>
 
-  <div class="flex items-center gap-4">
-    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A robot working at a laptop">
+  <!-- Routine work, absorbed -->
+  <div class="rounded-lg px-4 pt-3 pb-1 bg-primary/15 text-gray-900 dark:text-gray-100 border border-primary/40" aria-hidden="true">
+    <p class="text-sm"><strong>Routine work</strong> <span class="text-gray-600 dark:text-gray-300">increasingly absorbed by AI</span></p>
+    <svg viewBox="0 0 480 72" class="block w-full h-auto overflow-visible">
       <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="22" y="10" width="20" height="13" rx="3"></rect><path d="M32 10 L32 5"></path><circle cx="32" cy="3.5" r="1.5"></circle>
-        <circle cx="28.4" cy="16.5" r="1" fill="currentColor"></circle><circle cx="35.6" cy="16.5" r="1" fill="currentColor"></circle>
-        <rect x="19" y="27" width="26" height="15" rx="3"></rect><path d="M19 32 L12 44 M45 32 L52 44"></path>
-        <path d="M14 46 L50 46 L55 55 L9 55 Z"></path>
+        <!-- pile of routine tasks -->
+        <rect x="16" y="46" width="24" height="14" rx="2"></rect>
+        <rect x="19" y="34" width="24" height="14" rx="2"></rect>
+        <rect x="16" y="22" width="24" height="14" rx="2"></rect>
+        <path stroke-opacity="0.3" d="M56 60 L404 60"></path>
+        <!-- tasks travelling into the AI -->
+        <g class="cs-rt-block"><rect x="56" y="40" width="18" height="16" rx="2"></rect><path d="M60 48 L70 48"></path></g>
+        <g class="cs-rt-block cs-rt-block-2"><rect x="56" y="40" width="18" height="16" rx="2"></rect><path d="M60 48 L70 48"></path></g>
+        <g class="cs-rt-block cs-rt-block-3"><rect x="56" y="40" width="18" height="16" rx="2"></rect><path d="M60 48 L70 48"></path></g>
+        <!-- AI unit -->
+        <path d="M436 14 L436 8"></path><circle cx="436" cy="6.5" r="1.5"></circle>
+        <rect x="424" y="14" width="24" height="17" rx="4"></rect>
+        <g class="cs-rt-eye text-primary-text" stroke="currentColor" fill="currentColor">
+          <circle cx="431" cy="22.5" r="1.6"></circle><circle cx="441" cy="22.5" r="1.6"></circle>
+        </g>
+        <path d="M420 36 L452 36 Q456 36 456 40 L456 62 Q456 66 452 66 L420 66 Q416 66 416 62 L416 58 M416 42 L416 40 Q416 36 420 36"></path>
+        <path class="cs-rt-glow text-primary-text" stroke="currentColor" d="M424 51 L448 51"></path>
       </g>
     </svg>
-    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-primary/15 text-gray-900 dark:text-gray-100 border border-primary/40">
-      Routine work, increasingly absorbed by AI
-    </div>
   </div>
 
-  <div class="flex items-center gap-4">
-    <svg class="w-14 h-14 shrink-0 text-gray-800 dark:text-gray-200" viewBox="0 0 64 64" role="img" aria-label="A person and a robot with arms around each other">
+  <!-- New intake, climbing fast with an AI tutor -->
+  <div class="rounded-lg px-4 pt-3 pb-1 bg-white/60 dark:bg-gray-900/40 text-gray-900 dark:text-gray-100 border-2 border-dashed border-primary-text" aria-hidden="true">
+    <p class="text-sm"><strong>New intake</strong> <span class="text-gray-600 dark:text-gray-300">productive sooner, with AI as tutor and pair</span></p>
+    <svg viewBox="0 0 480 92" class="block w-full h-auto overflow-visible">
       <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M32 9 C30 6 26 7 27 10 L32 15 L37 10 C38 7 34 6 32 9 Z"></path>
-        <circle cx="18" cy="24" r="6"></circle><path d="M7 58 C7 42 29 42 29 58"></path>
-        <rect x="37" y="19" width="16" height="12" rx="3"></rect><path d="M45 19 L45 14"></path><circle cx="45" cy="12.5" r="1.5"></circle>
-        <circle cx="42.12" cy="25" r="1" fill="currentColor"></circle><circle cx="47.88" cy="25" r="1" fill="currentColor"></circle>
-        <rect x="35" y="35" width="20" height="23" rx="3"></rect>
-        <path d="M24 40 C32 34 38 34 42 38"></path><path d="M40 42 C32 36 24 36 14 40"></path>
+        <!-- steps up to productive work -->
+        <path class="text-primary-text" stroke="currentColor" d="M10 86 L330 86 L330 74 L360 74 L360 62 L390 62 L390 50 L474 50"></path>
+        <g class="cs-in-badge text-primary-text" stroke="currentColor">
+          <path d="M466 22 L469 29 L476 30 L471 35 L472 42 L466 38.5 L460 42 L461 35 L456 30 L463 29 Z"></path>
+        </g>
+        <!-- the pair -->
+        <g class="cs-in-pair">
+          <circle class="cs-in-ring text-primary-text" stroke="currentColor" cx="38" cy="55" r="12"></circle>
+          <circle cx="38" cy="55" r="7"></circle>
+          <path d="M24 85 C24 67 52 67 52 85"></path>
+          <path d="M70 51 L70 46"></path><circle cx="70" cy="44.5" r="1.5"></circle>
+          <rect x="62" y="51" width="16" height="12" rx="3"></rect>
+          <circle cx="67" cy="57" r="1" fill="currentColor"></circle><circle cx="73" cy="57" r="1" fill="currentColor"></circle>
+          <rect x="60" y="67" width="20" height="17" rx="3"></rect>
+          <path d="M60 72 L50 68"></path>
+          <path class="cs-in-tip text-primary-text" stroke="currentColor" d="M54 38 C52 35 48 36 49 39 L54 44 L59 39 C60 36 56 35 54 38 Z"></path>
+        </g>
       </g>
     </svg>
-    <div class="flex-1 rounded-lg px-5 py-4 font-semibold bg-white/60 dark:bg-gray-900/40 text-gray-900 dark:text-gray-100 border-2 border-dashed border-primary-text">
-      New intake: productive sooner, with AI as tutor and pair
-    </div>
   </div>
 </div>
+
+<script>
+  // Run the scene only while it is on screen.
+  document.querySelectorAll<HTMLElement>('.cs-scene').forEach((scene) => {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([entry]) => {
+      scene.classList.toggle('cs-paused', !entry.isIntersecting);
+    }).observe(scene);
+  });
+</script>
+
+<style is:global>
+  .cs-scene svg * { transform-box: fill-box; }
+  .cs-scene.cs-paused * { animation-play-state: paused !important; }
+
+  /* Human lane: ideas pulse, direction flows down */
+  .cs-think { transform-origin: center; animation: cs-think 4s ease-in-out infinite; }
+  .cs-think-2 { animation-delay: -2s; }
+  @keyframes cs-think {
+    0%, 100% { opacity: .45; transform: scale(.92); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  .cs-direct { animation: cs-direct 1.6s linear infinite; }
+  @keyframes cs-direct { to { stroke-dashoffset: -40; } }
+
+  /* Skilled lane: items accelerate along the track */
+  .cs-sk-item { animation: cs-sk-move 4s cubic-bezier(.55, 0, .9, .4) infinite; opacity: 0; }
+  .cs-sk-item-2 { animation-delay: -2s; }
+  @keyframes cs-sk-move {
+    0% { transform: translateX(0); opacity: 0; }
+    8% { opacity: 1; }
+    82% { transform: translateX(278px); opacity: 1; }
+    90%, 100% { transform: translateX(292px); opacity: 0; }
+  }
+  .cs-speed { animation: cs-speed 4s linear infinite; animation-delay: inherit; }
+  @keyframes cs-speed {
+    0%, 35% { opacity: 0; }
+    65%, 82% { opacity: 1; }
+    90%, 100% { opacity: 0; }
+  }
+  .cs-spark { transform-origin: center; animation: cs-think 2s ease-in-out infinite; }
+  .cs-done { transform-origin: center; animation: cs-done 2s ease-out infinite; animation-delay: 1.35s; }
+  @keyframes cs-done {
+    0% { transform: scale(1.18); opacity: 1; }
+    35%, 100% { transform: scale(1); opacity: .55; }
+  }
+
+  /* Routine lane: tasks slide into the AI and are absorbed */
+  .cs-rt-block { transform-origin: center; animation: cs-rt-move 6s linear infinite; opacity: 0; }
+  .cs-rt-block-2 { animation-delay: -2s; }
+  .cs-rt-block-3 { animation-delay: -4s; }
+  @keyframes cs-rt-move {
+    0% { transform: translateX(0) scale(1); opacity: 0; }
+    8% { opacity: 1; }
+    80% { transform: translateX(336px) scale(1); opacity: 1; }
+    92%, 100% { transform: translateX(352px) scale(.15); opacity: 0; }
+  }
+  .cs-rt-eye, .cs-rt-glow { animation: cs-rt-glow 2s ease-in-out infinite; animation-delay: -.2s; }
+  @keyframes cs-rt-glow {
+    0%, 100% { opacity: .35; }
+    10%, 25% { opacity: 1; }
+  }
+
+  /* Intake lane: a new starter and AI tutor walk in and climb */
+  .cs-in-pair { animation: cs-in-climb 8s ease-in-out infinite; }
+  @keyframes cs-in-climb {
+    0% { transform: translate(-30px, 0); opacity: 0; }
+    8% { transform: translate(0, 0); opacity: 1; }
+    40% { transform: translate(250px, 0); }
+    48% { transform: translate(282px, -12px); }
+    56% { transform: translate(312px, -24px); }
+    64% { transform: translate(342px, -36px); }
+    70%, 86% { transform: translate(352px, -36px); opacity: 1; }
+    96%, 100% { transform: translate(352px, -36px); opacity: 0; }
+  }
+  .cs-in-ring { transform-origin: center; animation: cs-in-ring 8s ease-in-out infinite; }
+  @keyframes cs-in-ring {
+    0%, 30% { opacity: 0; transform: scale(.6); }
+    72%, 90% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; }
+  }
+  .cs-in-tip { transform-origin: center; animation: cs-think 2s ease-in-out infinite; }
+  .cs-in-badge { transform-origin: center; animation: cs-in-badge 8s ease-out infinite; opacity: .35; }
+  @keyframes cs-in-badge {
+    0%, 66% { opacity: .35; transform: scale(1); }
+    74% { opacity: 1; transform: scale(1.25); }
+    86% { opacity: 1; transform: scale(1); }
+    100% { opacity: .35; }
+  }
+
+  /* Reduced motion: one composed still frame */
+  @media (prefers-reduced-motion: reduce) {
+    .cs-scene svg * { animation: none !important; }
+    .cs-sk-item { opacity: 1; transform: translateX(110px); }
+    .cs-sk-item-2 { transform: translateX(230px); }
+    .cs-sk-item .cs-speed { opacity: 0; }
+    .cs-sk-item-2 .cs-speed { opacity: 1; }
+    .cs-rt-block { opacity: 1; transform: translateX(80px); }
+    .cs-rt-block-2 { transform: translateX(180px); }
+    .cs-rt-block-3 { transform: translateX(280px); }
+    .cs-in-pair { transform: translate(312px, -24px); }
+    .cs-in-ring { opacity: 1; }
+    .cs-in-badge { opacity: 1; }
+    .cs-direct { stroke-dasharray: none; }
+  }
+</style>

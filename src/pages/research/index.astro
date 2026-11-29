@@ -2,10 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import ResearchList from '../../components/ResearchList.astro';
 import { getResearch } from '../../lib/research';
+import AiSdlcLoop from '../../components/AiSdlcLoop.astro';
 
 const items = await getResearch();
 ---
 
 <Layout title="Research | Adaptive Online">
   <ResearchList items={items} />
+  <AiSdlcLoop />
 </Layout>

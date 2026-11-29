@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import AnimatedSection from "../components/AnimatedSection";
 import CapabilityCarousel from "../components/CapabilityCarousel";
-import AiSdlcLoop from "../components/AiSdlcLoop.astro";
 import LogoMarquee from "../components/LogoMarquee.astro";
 import ConsultationButton from "../components/ConsultationButton.jsx";
 import CapabilityCapacityLoop from "../components/CapabilityCapacityLoop.astro";
@@ -32,7 +31,8 @@ import CapacityLayers from "../components/CapacityLayers.astro";
             Adaptive capability &amp; capacity for the AI era
           </p>
           <h1 class="font-heading text-3xl sm:text-5xl mb-6 text-primary rounded-2xl px-4 sm:px-6 py-4 bg-gray-800/60 backdrop-blur-sm dark:bg-transparent dark:backdrop-blur-none dark:p-0">
-            Build the capacity to adapt.
+            <span class="sr-only">Build the capacity and capability to adapt.</span>
+            <span aria-hidden="true">Build the <span id="hero-fizz" class="hero-fizz">capacity</span> to adapt.</span>
           </h1>
           <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
             AI is moving faster than most organisations can absorb it. We
@@ -64,8 +64,7 @@ import CapacityLayers from "../components/CapacityLayers.astro";
     <section class="py-16 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
       <div class="container mx-auto px-4">
         <h2 class="text-2xl sm:text-3xl font-heading text-center mb-12 text-primary-text max-w-4xl mx-auto">
-          Most companies aren&rsquo;t short of AI. They&rsquo;re struggling to
-          adapt their business to it.
+          Are you struggling to adopt or adapt to AI?
         </h2>
         <div class="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
           <div class="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-lg p-6">
@@ -216,9 +215,6 @@ import CapacityLayers from "../components/CapacityLayers.astro";
       </div>
     </section>
 
-    <!-- AI SDLC Infographic -->
-    <AiSdlcLoop />
-
     <!-- Capability Carousel Section -->
     <section
       class="py-32 w-full bg-gray-50/50 dark:bg-gray-800/50 backdrop-blur-sm"
@@ -252,3 +248,64 @@ import CapacityLayers from "../components/CapacityLayers.astro";
     </section>
   </main>
 </Layout>
+
+<style is:global>
+  .hero-fizz .fz { display: inline-block; transition: opacity 120ms, filter 120ms; }
+  .hero-fizz .fz.noise { opacity: 0.55; filter: blur(1.5px); }
+</style>
+
+<script>
+  // Hero headline: fizzles between "capacity" and "capability". Each letter scrambles
+  // through random glyphs and settles at its own moment, like static clearing.
+  const WORDS = ["capacity", "capability"];
+  const GLYPHS = "abcdefghijklmnopqrstuvwxyz";
+  const HOLD_MS = 3200;
+  const FIZZ_MS = 900;
+  const FRAME_MS = 50;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function render(el: HTMLElement, chars: { c: string; noise: boolean }[]) {
+    el.innerHTML = chars
+      .map(({ c, noise }) => `<span class="fz${noise ? " noise" : ""}">${c}</span>`)
+      .join("");
+  }
+
+  function fizzle(el: HTMLElement, from: string, to: string, done: () => void) {
+    const len = Math.max(from.length, to.length);
+    // Shared prefix ("capa") stays put; the rest settle at random times.
+    const settleAt = Array.from({ length: len }, (_, i) =>
+      from[i] === to[i] ? 0 : FIZZ_MS * (0.3 + Math.random() * 0.7),
+    );
+    const start = performance.now();
+    const tick = () => {
+      const t = performance.now() - start;
+      const chars = [];
+      for (let i = 0; i < len; i++) {
+        if (t >= settleAt[i]) {
+          if (to[i]) chars.push({ c: to[i], noise: false });
+        } else {
+          chars.push({ c: GLYPHS[Math.floor(Math.random() * GLYPHS.length)], noise: true });
+        }
+      }
+      render(el, chars);
+      if (t < FIZZ_MS) setTimeout(tick, FRAME_MS);
+      else done();
+    };
+    tick();
+  }
+
+  if (!reduced) {
+    let index = 0;
+    const loop = () => {
+      const el = document.getElementById("hero-fizz");
+      if (!el) return;
+      const next = (index + 1) % WORDS.length;
+      fizzle(el, WORDS[index], WORDS[next], () => {
+        index = next;
+        setTimeout(loop, HOLD_MS);
+      });
+    };
+    setTimeout(loop, HOLD_MS);
+  }
+</script>
