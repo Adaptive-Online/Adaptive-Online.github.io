@@ -1,0 +1,288 @@
+---
+// "Two things we measure and move": adaptive capability and adaptive capacity,
+// joined by two looping arrows (capability grows capacity; capacity funds capability).
+// Each card carries an illustration that plays once when the section scrolls into view:
+// a six-dimension radar growing from baseline, and a working day whose freed hours move up into human work.
+
+// Capability radar: six dimensions from the assessment, baseline and post-roadmap scores (0 to 1).
+const CX = 130;
+const CY = 100;
+const R = 62;
+const pt = (angle: number, v: number): [number, number] => {
+  const a = (angle * Math.PI) / 180;
+  return [+(CX + R * v * Math.cos(a)).toFixed(1), +(CY + R * v * Math.sin(a)).toFixed(1)];
+};
+const dims = [
+  { label: "Leadership", angle: -90, baseline: 0.45, after: 0.85 },
+  { label: "Skills", angle: -30, baseline: 0.55, after: 0.9 },
+  { label: "Workflow", angle: 30, baseline: 0.3, after: 0.75 },
+  { label: "Governance", angle: 90, baseline: 0.4, after: 0.8 },
+  { label: "Learning", angle: 150, baseline: 0.35, after: 0.85 },
+  { label: "Talent", angle: 210, baseline: 0.25, after: 0.7 },
+];
+const toPoints = (key: "baseline" | "after") => dims.map((d) => pt(d.angle, d[key]).join(",")).join(" ");
+const baselinePts = toPoints("baseline");
+const afterPts = toPoints("after");
+const hex = (v: number) => dims.map((d) => pt(d.angle, v).join(",")).join(" ");
+const rings = [1 / 3, 2 / 3, 1];
+const axes = dims.map((d) => {
+  const [lx, ly] = pt(d.angle, 1.22);
+  const c = Math.cos((d.angle * Math.PI) / 180);
+  const anchor = Math.abs(c) < 0.1 ? "middle" : c > 0 ? "start" : "end";
+  return { ...d, lx, ly, anchor };
+});
+
+// Capacity day: eight hour-blocks. Alternate hours are freed and move up into the human-work lane;
+// the rest compress to the left as AI absorbs and speeds them up.
+const BLOCK_W = 34;
+const BLOCK_H = 30;
+const STEP = 38;
+const START_X = 6;
+const LOW_Y = 96;
+const HIGH_Y = 24;
+const SLOT_X = 6;
+const SLOT_W = 72;
+const SLOT_STEP = 76;
+const ROUTINE_W = 20;
+const ROUTINE_STEP = 24;
+const freedLabels = ["Judgement", "Relationships", "Creativity", "Care"];
+const blocks = Array.from({ length: 8 }, (_, i) => {
+  const x = START_X + i * STEP;
+  const freed = i % 2 === 1;
+  const k = Math.floor(i / 2);
+  return freed
+    ? { x, freed, dx: SLOT_X + k * SLOT_STEP - x, dy: HIGH_Y - LOW_Y, sx: +(SLOT_W / BLOCK_W).toFixed(3), delay: 1.5 + k * 0.15 }
+    : { x, freed, dx: START_X + k * ROUTINE_STEP - x, dy: 0, sx: +(ROUTINE_W / BLOCK_W).toFixed(3), delay: 0.9 + k * 0.08 };
+});
+---
+
+<section data-cc-section class="py-20 bg-gray-50/50 dark:bg-gray-800/50 backdrop-blur-sm">
+  <div class="container mx-auto px-4">
+    <div class="max-w-6xl mx-auto flex flex-col gap-5">
+      <p class="text-xs font-semibold tracking-widest uppercase text-primary-text">
+        Two things we measure and move
+      </p>
+
+      <div class="cc-arrow hidden md:flex flex-col gap-1" aria-hidden="true">
+        <p class="font-heading text-lg text-center text-gray-900 dark:text-white">
+          <span class="underline decoration-2 underline-offset-4">Capability</span> grows <em>capacity</em>
+        </p>
+        <svg viewBox="0 0 1136 96" width="100%" class="block overflow-visible">
+          <path d="M 278 88 C 300 6, 836 6, 858 74" fill="none" class="stroke-primary" stroke-opacity="0.4" stroke-width="7.5" stroke-linecap="round"></path>
+          <circle class="cc-dot fill-primary stroke-white dark:stroke-dark" r="10" stroke-width="3">
+            <animateMotion dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.55 1" path="M 278 88 C 300 6, 836 6, 858 74"></animateMotion>
+          </circle>
+        </svg>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-4 bg-white/30 dark:bg-gray-900/30 backdrop-blur-sm rounded-lg p-8 shadow-lg">
+          <h3 class="font-heading text-3xl text-primary-text">
+            Adaptive <span class="underline decoration-[3px] underline-offset-[6px]">capability</span>
+          </h3>
+          <p class="text-lg text-gray-700 dark:text-gray-200">
+            How well your people, teams and leaders learn new ways of working,
+            change how work is done, and govern AI safely.
+          </p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">
+            Skills, habits, leadership, tooling and risk posture: good and bad.
+          </p>
+          <figure class="mt-auto pt-2 flex flex-col items-center gap-2">
+            <svg
+              viewBox="0 0 260 200"
+              class="w-full max-w-[360px] h-auto"
+              role="img"
+              aria-label="Radar chart of the six capability dimensions: leadership, skills, workflow, governance, learning and talent. The baseline shape is small; after the roadmap it grows across every dimension."
+            >
+              <g class="text-gray-300 dark:text-gray-700" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                {rings.map((r) => <polygon points={hex(r)} />)}
+                {axes.map((ax) => <line x1={CX} y1={CY} x2={pt(ax.angle, 1)[0]} y2={pt(ax.angle, 1)[1]} />)}
+              </g>
+              <polygon
+                points={baselinePts}
+                fill="none"
+                class="stroke-gray-500 dark:stroke-gray-400"
+                stroke-width="1.5"
+                stroke-dasharray="4 3"
+                aria-hidden="true"
+              />
+              <polygon
+                data-cc-radar
+                points={baselinePts}
+                class="fill-primary/35 stroke-primary-text"
+                stroke-width="2"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <animate
+                  attributeName="points"
+                  from={baselinePts}
+                  to={afterPts}
+                  dur="1.8s"
+                  begin="indefinite"
+                  fill="freeze"
+                  calcMode="spline"
+                  keyTimes="0;1"
+                  keySplines="0.22 1 0.36 1"
+                />
+              </polygon>
+              <g class="fill-gray-700 dark:fill-gray-300" font-size="11" font-family="Quicksand, sans-serif" font-weight="600" aria-hidden="true">
+                {axes.map((ax) => (
+                  <text x={ax.lx} y={ax.ly} text-anchor={ax.anchor} dominant-baseline="middle">{ax.label}</text>
+                ))}
+              </g>
+            </svg>
+            <figcaption class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-gray-600 dark:text-gray-400">
+              <span class="inline-flex items-center gap-2">
+                <svg width="22" height="8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" class="stroke-gray-500 dark:stroke-gray-400" stroke-width="1.5" stroke-dasharray="4 3" /></svg>
+                Baseline
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="inline-block w-4 h-3 rounded-sm bg-primary/35 border-2 border-primary-text" aria-hidden="true"></span>
+                After the roadmap
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="flex flex-col gap-4 bg-gray-900 dark:bg-gray-950 rounded-lg p-8 shadow-lg">
+          <h3 class="font-heading text-3xl text-primary">
+            Adaptive <em>capacity</em>
+          </h3>
+          <p class="text-lg text-gray-200">
+            The headroom you have to absorb change, and the hours AI frees that
+            you can redeploy to human work: judgement, relationships,
+            creativity, care.
+          </p>
+          <figure class="mt-auto pt-2 flex justify-center">
+            <svg
+              viewBox="0 0 312 170"
+              class="cc-day w-full h-auto text-white"
+              role="img"
+              aria-label="A working day of eight hours. AI absorbs and speeds up the routine hours, and four freed hours move up into human work: judgement, relationships, creativity and care."
+            >
+              <g aria-hidden="true" font-family="Quicksand, sans-serif">
+                <text x="6" y="14" font-size="12" font-weight="700" class="fill-primary cc-fade-in">Human work</text>
+                <line x1="6" y1="74" x2="306" y2="74" stroke="currentColor" stroke-opacity="0.15" />
+                <g font-size="10.5" font-weight="600" class="fill-gray-200">
+                  {freedLabels.map((label, k) => (
+                    <text class="cc-label" x={SLOT_X + k * SLOT_STEP + SLOT_W / 2} y="58" text-anchor="middle" dominant-baseline="hanging" style={`--d:${2.3 + k * 0.15}s`}>{label}</text>
+                  ))}
+                </g>
+                {blocks.map((b) => (
+                  <rect
+                    class={b.freed ? "cc-block cc-freed" : "cc-block cc-routine"}
+                    x={b.x}
+                    y={LOW_Y}
+                    width={BLOCK_W}
+                    height={BLOCK_H}
+                    rx="4"
+                    style={`--dx:${b.dx}px;--dy:${b.dy}px;--sx:${b.sx};--d:${b.delay}s`}
+                  />
+                ))}
+                <g font-size="12" font-weight="600">
+                  <text x="6" y="146" class="fill-gray-300 cc-fade-out">A working day: eight hours, mostly routine</text>
+                  <text x="6" y="146" class="fill-gray-300 cc-fade-in">Routine work, absorbed and sped up by AI</text>
+                </g>
+                <text x="6" y="164" font-size="10.5" class="fill-gray-400">Each block is one hour</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+
+      <div class="cc-arrow hidden md:flex flex-col gap-1" aria-hidden="true">
+        <svg viewBox="0 0 1136 96" width="100%" class="block overflow-visible">
+          <path d="M 858 8 C 836 90, 300 90, 278 22" fill="none" class="stroke-primary" stroke-opacity="0.4" stroke-width="7.5" stroke-linecap="round"></path>
+          <circle class="cc-dot fill-primary stroke-white dark:stroke-dark" r="10" stroke-width="3">
+            <animateMotion dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.55 1" path="M 858 8 C 836 90, 300 90, 278 22"></animateMotion>
+          </circle>
+        </svg>
+        <p class="font-heading text-lg text-center text-gray-900 dark:text-white">
+          <em>Capacity</em> funds more <span class="underline decoration-2 underline-offset-4">capability</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cc-block {
+    fill: currentColor;
+    fill-opacity: 0.28;
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    transition:
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d),
+      fill 0.6s ease var(--d),
+      fill-opacity 0.6s ease var(--d);
+  }
+  .cc-label,
+  .cc-fade-in {
+    opacity: 0;
+    transition: opacity 0.6s ease var(--d, 2.6s);
+  }
+  .cc-fade-out {
+    transition: opacity 0.4s ease 0.8s;
+  }
+
+  [data-cc-section].cc-play .cc-block {
+    transform: translate(var(--dx), var(--dy)) scaleX(var(--sx));
+  }
+  [data-cc-section].cc-play .cc-freed {
+    fill: var(--color-primary);
+    fill-opacity: 1;
+  }
+  [data-cc-section].cc-play .cc-routine {
+    fill-opacity: 0.45;
+  }
+  [data-cc-section].cc-play .cc-label,
+  [data-cc-section].cc-play .cc-fade-in {
+    opacity: 1;
+  }
+  [data-cc-section].cc-play .cc-fade-out {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cc-dot { display: none; }
+    .cc-block,
+    .cc-label,
+    .cc-fade-in,
+    .cc-fade-out {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Play each card's illustration once, when the section first scrolls into view.
+  // With reduced motion, jump straight to the end state.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const play = (section: Element) => {
+    section.classList.add("cc-play");
+    section.querySelectorAll<SVGPolygonElement>("[data-cc-radar]").forEach((poly) => {
+      const anim = poly.querySelector<SVGAnimateElement>("animate");
+      if (!anim) return;
+      if (reduce) poly.setAttribute("points", anim.getAttribute("to") ?? "");
+      else setTimeout(() => anim.beginElement(), 600);
+    });
+  };
+
+  document.querySelectorAll("[data-cc-section]").forEach((section) => {
+    if (reduce || !("IntersectionObserver" in window)) {
+      play(section);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        play(section);
+        io.disconnect();
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(section);
+  });
+</script>

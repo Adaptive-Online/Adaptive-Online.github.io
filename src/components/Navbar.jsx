@@ -7,6 +7,9 @@ import BookingButton from './BookingButton'
 
 const navigation = [
   { name: 'Home', href: '/' },
+  { name: 'Approach', href: '/#approach' },
+  { name: 'Assessment', href: '/assessment/' },
+  { name: 'Capacity shift', href: '/capacity/' },
   { name: 'Research', href: '/research/' },
   { name: 'Blog', href: 'https://heuristix.substack.com', target: '_blank', rel: 'noopener noreferrer' },
 ]
@@ -22,12 +25,13 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const handleNavClick = (e, href) => {
-    if (href.startsWith('/#')) {
-      e.preventDefault()
-      const elementId = href.substring(2)
-      document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth' })
-      setMobileMenuOpen(false)
-    }
+    if (!href.startsWith('/#')) return
+    // Smooth-scroll only when the target is on this page; otherwise let the browser load the home page at that anchor.
+    const target = document.getElementById(href.substring(2))
+    if (!target) return
+    e.preventDefault()
+    target.scrollIntoView({ behavior: 'smooth' })
+    setMobileMenuOpen(false)
   }
 
   const NavLink = ({ href, name, className, onClick, ...rest }) => (
@@ -73,7 +77,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop navigation */}
-          <div className="hidden lg:flex lg:gap-x-12 items-center">
+          <div className="hidden lg:flex lg:gap-x-8 items-center">
             {navigation.map((item) => (
               <NavLink
                 key={item.name}
